@@ -4,57 +4,56 @@
 
 body {
   margin: 0;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
+  /* Changed to auto to allow slight scrolling if text is long on small phones */
+  overflow-x: hidden; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fad0c4;
 }
 
 .container {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh; /* Changed from height to min-height */
   display: flex;
   flex-direction: column;
-  justify-content: center; /* center vertically */
+  justify-content: center;
   align-items: center;
-  padding: 15px;
+  padding: 20px;
   text-align: center;
-
 
   background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb);
   background-size: 600% 600%;
   animation: gradientShift 10s ease infinite;
-
   position: relative;
 }
 
-/* Gradient animation */
 @keyframes gradientShift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* TEXT */
 .text {
   color: white;
-  font-weight: bold;
+  font-weight: 700;
   z-index: 2;
-
-  font-size: clamp(16px, 4vw, 24px); /* responsive text */
-  max-width: 95%;
-  padding: 10px;
-  line-height: 1.5;
-}
-
-/* AUDIO */
-audio {
-  margin-top: 15px;
+  /* Increased the clamp values for better visibility */
+  font-size: clamp(1.2rem, 5vw, 2rem); 
+  max-width: 600px;
   width: 90%;
-  max-width: 300px;
-  z-index: 2;
-  right: 20px;
+  padding: 20px;
+  line-height: 1.6;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
-/* PARTICLES */
+audio {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 280px;
+  z-index: 2;
+  border-radius: 50px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
 .particles::before,
 .particles::after {
   content: "";
@@ -63,34 +62,25 @@ audio {
   height: 100%;
   left: 0;
   top: 0;
-
   background-image: radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2px);
-  background-size: 40px 40px;
-
+  background-size: 50px 50px;
   animation: moveParticles 20s linear infinite;
-}
-
-.particles::after {
-  animation-duration: 30s;
-  opacity: 0.4;
+  pointer-events: none; /* Ensures particles don't block clicks */
 }
 
 @keyframes moveParticles {
-  from { transform: translateY(0); }
+  from { transform: translateY(-100vh); }
   to { transform: translateY(100vh); }
 }
 
-/* 📱 MOBILE EXTRA TUNING */
+/* 📱 MOBILE OPTIMIZATION */
 @media (max-width: 480px) {
   .container {
-    padding: 10px;
+    padding: 30px 15px; /* More breathing room top/bottom */
   }
 
   .text {
-    font-size: 16px;
-  }
-
-  audio {
-    width: 95%;
+    font-size: 1.3rem; /* Forces a clear, readable size on small screens */
+    line-height: 1.4;
   }
 }
