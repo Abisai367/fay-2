@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center vertically */
+  align-items: center;
+  padding: 15px;
+  text-align: center;
+
+
+  background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb);
+  background-size: 600% 600%;
+  animation: gradientShift 10s ease infinite;
+
+  position: relative;
+}
+
+/* Gradient animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* TEXT */
+.text {
+  color: white;
+  font-weight: bold;
+  z-index: 2;
+
+  font-size: clamp(16px, 4vw, 24px); /* responsive text */
+  max-width: 95%;
+  padding: 10px;
+  line-height: 1.5;
+}
+
+/* AUDIO */
+audio {
+  margin-top: 15px;
+  width: 90%;
+  max-width: 300px;
+  z-index: 2;
+  right: 20px;
+}
+
+/* PARTICLES */
+.particles::before,
+.particles::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+
+  background-image: radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2px);
+  background-size: 40px 40px;
+
+  animation: moveParticles 20s linear infinite;
+}
+
+.particles::after {
+  animation-duration: 30s;
+  opacity: 0.4;
+}
+
+@keyframes moveParticles {
+  from { transform: translateY(0); }
+  to { transform: translateY(100vh); }
+}
+
+/* 📱 MOBILE EXTRA TUNING */
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+
+  audio {
+    width: 95%;
+  }
+}

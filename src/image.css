@@ -1,0 +1,32 @@
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    z-index: 2;
+}
+
+.image-itself {
+    width: 50vw;             
+    max-width: 180px;        
+    height: auto;
+    cursor: pointer;
+    border-radius: 20px;
+    object-fit: cover;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.5s ease;
+}
+
+/* smooth zoom effect */
+.image-itself:hover {
+    transform: scale(1.05);
+}
+
+/* 📱 MOBILE */
+@media (max-width: 480px) {
+  .image-itself {
+    width: 60vw;
+    max-width: 150px;
+  }
+}
