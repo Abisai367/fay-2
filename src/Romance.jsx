@@ -1,54 +1,32 @@
 import React, { useEffect, useState } from "react";
 import "./Romance.css";
-import song from './assets/song.mp3'
-import Images from './images.jsx'
+import song from "./assets/song.mp3";
+import Images from "./images.jsx";
 
+// 🔥 Generate unique romantic lines
 const buildPoeticLines = () => {
   const she = "Fay";
   const me = "Abisai";
-  const today = new Date().toDateString();
 
-  const adjectives = ["radiant","gentle","fearless","delicate","brilliant","kind","soulful","magnetic","steadfast","velvet"];
-  const nouns = ["smile","eyes","voice","laughter","presence","heartbeat","grace","touch","warmth","dreams"];
-  const verbs = ["anchor","steady","brighten","soften","carry","lift","guide","heal","color","awaken"];
-  const metaphors = ["a dawn that never forgets to arrive","a candle steady in the wind","home after wandering far"];
-  const futures = ["build a life full of love","grow together every day","create beautiful memories"];
-  const vows = ["I will love you forever.","I will always be there for you.","I will never stop choosing you."];
-  const places = ["Chilchila", "our favorite place"];
+  const adjectives = ["beautiful","gentle","strong","lovely","sweet","kind","amazing","bright","soft","golden"];
+  const nouns = ["smile","eyes","voice","laugh","heart","touch","love","presence","soul","kiss"];
+  const verbs = ["warms","heals","fills","brightens","touches","holds","guides","lifts"];
+  const places = ["Chilchila", "under the stars", "beside me", "in silence", "in my dreams"];
 
-  const templates = [
-    "{i}. {she}, your {adj} {noun} {verb}s my soul; from {me} on {today}.",
-    "{i}. {she}, you are {met}; and I, {me}, breathe easier knowing you.",
-    "{i}. {she}, give me your hand and we will {future}. — {me}",
-    "{i}. {she}, {vow} — always yours, {me}.",
-    "{i}. {she}, in {place}, your {noun} felt {adj}; I knew I was home."
-  ];
+  const lines = new Set();
 
-  let lines = [];
-  for (let i = 1; i <= 200; i++) {
-    let t = templates[i % templates.length];
+  const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-    let line = t
-      .replace("{i}", i)
-      .replace("{she}", she)
-      .replace("{me}", me)
-      .replace("{today}", today)
-      .replace("{adj}", adjectives[i % adjectives.length])
-      .replace("{noun}", nouns[i % nouns.length])
-      .replace("{verb}", verbs[i % verbs.length])
-      .replace("{met}", metaphors[i % metaphors.length])
-      .replace("{future}", futures[i % futures.length])
-      .replace("{vow}", vows[i % vows.length])
-      .replace("{place}", places[i % places.length]);
-
-    lines.push(line);
+  while (lines.size < 500) {
+    const line = `${she}, your ${rand(adjectives)} ${rand(nouns)} ${rand(verbs)} my heart. — ${me}`;
+    lines.add(line);
   }
 
-  return lines;
+  return Array.from(lines);
 };
 
-const  Romance = () => {
-  const [lines] = useState(buildPoeticLines());
+const Romance = () => {
+  const [lines] = useState(() => buildPoeticLines());
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -62,12 +40,17 @@ const  Romance = () => {
   return (
     <div className="container">
       <div className="particles"></div>
-      <Images/> 
+
+      {/* Images component */}
+      <Images />
+
+      {/* Romantic text */}
       <div className="text">
         {lines[index]}
       </div>
-<br/>
-      <audio autoPlay loop controls>
+
+      {/* Music */}
+      <audio controls autoPlay loop>
         <source src={song} type="audio/mp3" />
       </audio>
     </div>

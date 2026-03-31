@@ -11,9 +11,17 @@ import seven from './assets/7.jpeg'
 import eight from './assets/8.png'
 import nine from './assets/9.jpeg'
 import ten from './assets/10.jpeg'
+import elleven from './assets/11.jpg'
+import twelve from './assets/12.jpeg'
+import thirteen from './assets/13.jpeg'
+import fourteen from './assets/14.jpeg'
+import fifteen from './assets/15.jpeg'
+import sixteen from './assets/16.jpeg'
+import seventeen from './assets/17.jpeg'
+import eighteen from './assets/18.jpeg'
 
 export default function Images() {
-    const myPhotos = [one, two, three, eight, four, five, six, seven, nine, ten]
+    const myPhotos = [one, twelve, two, fifteen, three, eighteen, eight, sixteen, four, elleven, five, fourteen, six, seventeen, seven, thirteen, nine, ten]
 
     const [index, setIndex] = useState(0)
 
